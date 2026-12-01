@@ -18,18 +18,7 @@
    }
   }
  ],
- "focus": [
-  {
-   "sym": "APP",
-   "tags": [],
-   "added": "2026-11-19",
-   "snap": {
-    "name": "Applovin Corporation - Class A Common Stock",
-    "close": 381.36,
-    "atr50": 2.2
-   }
-  }
- ],
+ "focus": [],
  "stalk": [
   {
    "sym": "XERS",
