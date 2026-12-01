@@ -201,18 +201,6 @@
     "close": 36.55,
     "atr50": 4.51
    }
-  },
-  {
-   "sym": "REPL",
-   "tags": [
-    "flag"
-   ],
-   "added": "2026-11-18",
-   "snap": {
-    "name": "Replimune Group, Inc. - Common Stock",
-    "close": 19.69,
-    "atr50": 2.75
-   }
   }
  ]
 }
