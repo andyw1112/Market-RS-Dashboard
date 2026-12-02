@@ -1,7 +1,7 @@
 {
  "week_start": "2026-11-30",
  "week_end": "2026-12-04",
- "generated_at": "2026-12-02T17:52:35+00:00",
+ "generated_at": "2026-12-02T22:44:31+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -32,7 +32,7 @@
    "symbol": "NTAP",
    "name": "NetApp, Inc.",
    "time": "AMC",
-   "market_cap": 32931611097.61,
+   "market_cap": 32910004887.17,
    "eps_estimate": 2.61,
    "eps_reported": 2.84,
    "surprise_pct": 8.87
@@ -42,7 +42,7 @@
    "symbol": "RBRK",
    "name": "Rubrik, Inc.",
    "time": "AMC",
-   "market_cap": 20490234373.44,
+   "market_cap": 20996572457.36,
    "eps_estimate": 0.08,
    "eps_reported": 0.27,
    "surprise_pct": 228.19
@@ -52,7 +52,7 @@
    "symbol": "CPRT",
    "name": "Copart, Inc.",
    "time": "BMO",
-   "market_cap": 27758917390.79,
+   "market_cap": 27476371813.21,
    "eps_estimate": 0.39,
    "eps_reported": 0.37,
    "surprise_pct": -5.72
@@ -62,7 +62,7 @@
    "symbol": "MRVL",
    "name": "Marvell Technology, Inc.",
    "time": "AMC",
-   "market_cap": 138905861256.55,
+   "market_cap": 138491962909.92,
    "eps_estimate": 1.1,
    "eps_reported": 1.11,
    "surprise_pct": 0.82
@@ -72,7 +72,7 @@
    "symbol": "BNS",
    "name": "The Bank of Nova Scotia",
    "time": "AMC",
-   "market_cap": 101700816034.11,
+   "market_cap": 102406445387.28,
    "eps_estimate": 2.16,
    "eps_reported": 2.16,
    "surprise_pct": -0.07
@@ -82,17 +82,17 @@
    "symbol": "OKTA",
    "name": "Okta, Inc.",
    "time": "AMC",
-   "market_cap": 37408181426.52,
+   "market_cap": 36771833355.31,
    "eps_estimate": 0.93,
    "eps_reported": 1.04,
-   "surprise_pct": 11.26
+   "surprise_pct": 11.25
   },
   {
    "date": "2026-12-01",
    "symbol": "MDB",
    "name": "MongoDB, Inc.",
    "time": "AMC",
-   "market_cap": 22484482331.53,
+   "market_cap": 21821102043.42,
    "eps_estimate": 1.61,
    "eps_reported": 1.68,
    "surprise_pct": 4.32
@@ -102,7 +102,7 @@
    "symbol": "CRDO",
    "name": "Credo Technology Group Holding Ltd",
    "time": "AMC",
-   "market_cap": 21150229103.11,
+   "market_cap": 21242325141.42,
    "eps_estimate": 1.28,
    "eps_reported": 1.36,
    "surprise_pct": 5.96
@@ -112,7 +112,7 @@
    "symbol": "BMO",
    "name": "Bank of Montreal",
    "time": "BMO",
-   "market_cap": 111805590563.96,
+   "market_cap": 113167965408.97,
    "eps_estimate": 3.72,
    "eps_reported": 3.74,
    "surprise_pct": 0.64
@@ -122,7 +122,7 @@
    "symbol": "TCOM",
    "name": "Trip.com Group Limited",
    "time": "BMO",
-   "market_cap": 26044608366.26,
+   "market_cap": 26202034671.76,
    "eps_estimate": 8.21,
    "eps_reported": 8.86,
    "surprise_pct": 7.96
@@ -132,57 +132,17 @@
    "symbol": "DCI",
    "name": "Donaldson Company, Inc.",
    "time": "BMO",
-   "market_cap": 10692551571.21,
+   "market_cap": 10524612151.82,
    "eps_estimate": 0.97,
    "eps_reported": 1.07,
    "surprise_pct": 10.69
-  },
-  {
-   "date": "2026-12-02",
-   "symbol": "CRM",
-   "name": "Salesforce, Inc.",
-   "time": "AMC",
-   "market_cap": 158526255981.45,
-   "eps_estimate": 3.45,
-   "eps_reported": null,
-   "surprise_pct": null
-  },
-  {
-   "date": "2026-12-02",
-   "symbol": "SNOW",
-   "name": "Snowflake Inc.",
-   "time": "AMC",
-   "market_cap": 105360197167.97,
-   "eps_estimate": 0.6,
-   "eps_reported": null,
-   "surprise_pct": null
-  },
-  {
-   "date": "2026-12-02",
-   "symbol": "NTSK",
-   "name": "Netskope, Inc.",
-   "time": "AMC",
-   "market_cap": 11283150567.5,
-   "eps_estimate": -0.03,
-   "eps_reported": null,
-   "surprise_pct": null
-  },
-  {
-   "date": "2026-12-02",
-   "symbol": "FIVE",
-   "name": "Five Below, Inc.",
-   "time": "AMC",
-   "market_cap": 11229371586.15,
-   "eps_estimate": 0.26,
-   "eps_reported": null,
-   "surprise_pct": null
   },
   {
    "date": "2026-12-03",
    "symbol": "RY",
    "name": "Royal Bank of Canada",
    "time": "BMO",
-   "market_cap": 260238199916.91,
+   "market_cap": 260826565681.71,
    "eps_estimate": 4.15,
    "eps_reported": null,
    "surprise_pct": null
@@ -192,7 +152,7 @@
    "symbol": "TD",
    "name": "The Toronto-Dominion Bank",
    "time": "BMO",
-   "market_cap": 191307911942.69,
+   "market_cap": 191569188140.2,
    "eps_estimate": 2.49,
    "eps_reported": null,
    "surprise_pct": null
@@ -202,7 +162,7 @@
    "symbol": "CM",
    "name": "Canadian Imperial Bank of Commerce",
    "time": "BMO",
-   "market_cap": 95360457839.79,
+   "market_cap": 95596522992.97,
    "eps_estimate": 2.52,
    "eps_reported": null,
    "surprise_pct": null
@@ -212,7 +172,7 @@
    "symbol": "KR",
    "name": "The Kroger Co.",
    "time": "BMO",
-   "market_cap": 39743665485.1,
+   "market_cap": 39534009019.87,
    "eps_estimate": 1.03,
    "eps_reported": null,
    "surprise_pct": null
@@ -222,7 +182,7 @@
    "symbol": "DG",
    "name": "Dollar General Corporation",
    "time": "BMO",
-   "market_cap": 28942717218.72,
+   "market_cap": 29412632058.65,
    "eps_estimate": 0.93,
    "eps_reported": null,
    "surprise_pct": null
@@ -232,7 +192,7 @@
    "symbol": "BF-A",
    "name": "Brown-Forman Corporation",
    "time": "BMO",
-   "market_cap": 13706275980.64,
+   "market_cap": 13687920989.94,
    "eps_estimate": null,
    "eps_reported": null,
    "surprise_pct": null
@@ -242,7 +202,7 @@
    "symbol": "HRL",
    "name": "Hormel Foods Corporation",
    "time": "BMO",
-   "market_cap": 12088455405.98,
+   "market_cap": 12146241988.05,
    "eps_estimate": 0.37,
    "eps_reported": null,
    "surprise_pct": null
@@ -252,7 +212,7 @@
    "symbol": "VEEV",
    "name": "Veeva Systems Inc.",
    "time": "AMC",
-   "market_cap": 43816582531.25,
+   "market_cap": 44071590946.43,
    "eps_estimate": 2.34,
    "eps_reported": null,
    "surprise_pct": null
@@ -262,7 +222,7 @@
    "symbol": "ULTA",
    "name": "Ulta Beauty, Inc.",
    "time": "AMC",
-   "market_cap": 27704061868.0,
+   "market_cap": 27757294710.61,
    "eps_estimate": 4.6,
    "eps_reported": null,
    "surprise_pct": null
@@ -272,7 +232,7 @@
    "symbol": "IOT",
    "name": "Samsara Inc.",
    "time": "AMC",
-   "market_cap": 24129863709.12,
+   "market_cap": 24156214871.25,
    "eps_estimate": 0.19,
    "eps_reported": null,
    "surprise_pct": null
@@ -282,7 +242,7 @@
    "symbol": "DOCU",
    "name": "DocuSign, Inc.",
    "time": "AMC",
-   "market_cap": 14963409850.82,
+   "market_cap": 15157788572.01,
    "eps_estimate": 1.18,
    "eps_reported": null,
    "surprise_pct": null
@@ -292,7 +252,7 @@
    "symbol": "GWRE",
    "name": "Guidewire Software, Inc.",
    "time": "AMC",
-   "market_cap": 12631418077.58,
+   "market_cap": 12642572835.0,
    "eps_estimate": 0.72,
    "eps_reported": null,
    "surprise_pct": null
@@ -302,7 +262,7 @@
    "symbol": "COO",
    "name": "The Cooper Companies, Inc.",
    "time": "AMC",
-   "market_cap": 11305683352.95,
+   "market_cap": 11321846378.85,
    "eps_estimate": 1.07,
    "eps_reported": null,
    "surprise_pct": null
