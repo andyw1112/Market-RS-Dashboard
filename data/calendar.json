@@ -1,7 +1,7 @@
 {
  "week_start": "2026-11-30",
  "week_end": "2026-12-04",
- "generated_at": "2026-12-02T22:44:31+00:00",
+ "generated_at": "2026-12-03T08:25:58+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -136,6 +136,46 @@
    "eps_estimate": 0.97,
    "eps_reported": 1.07,
    "surprise_pct": 10.69
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "CRM",
+   "name": "Salesforce, Inc.",
+   "time": "AMC",
+   "market_cap": 158320505981.45,
+   "eps_estimate": 3.45,
+   "eps_reported": 4.14,
+   "surprise_pct": 20.12
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "SNOW",
+   "name": "Snowflake Inc.",
+   "time": "AMC",
+   "market_cap": 105399000000.0,
+   "eps_estimate": 0.6,
+   "eps_reported": 0.57,
+   "surprise_pct": -4.7
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "NTSK",
+   "name": "Netskope, Inc.",
+   "time": "AMC",
+   "market_cap": 11571204898.67,
+   "eps_estimate": -0.03,
+   "eps_reported": -0.01,
+   "surprise_pct": 70.86
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "FIVE",
+   "name": "Five Below, Inc.",
+   "time": "AMC",
+   "market_cap": 11410498991.68,
+   "eps_estimate": 1.22,
+   "eps_reported": 1.55,
+   "surprise_pct": 27.46
   },
   {
    "date": "2026-12-03",
