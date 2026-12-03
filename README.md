@@ -64,7 +64,7 @@ python -m http.server 8765        # 然後開 http://localhost:8765/site/
 |---|---|
 | 30D HTF | 收市 ÷ 過去 30 個交易日最低位 − 1 ≥ 30%，收市 > daily 50 EMA，ATR×（離 50 EMA）< 4，20 日平均成交額 ≥ US$20M，RS Thrust ≥ 50% |
 | 60D HTF | 收市 ÷ 過去 60 個交易日最低位 − 1 ≥ 75%，收市 > daily 50 EMA |
-| 52W Low +30% | （2026-12-03 取代 100D HTF）收市 ≥ 52 週最低位 × 1.30（52 週 = 過去 252 個交易日嘅最低 Low，唔夠就用全部數據）；收市 > daily 200 EMA（少過 200 日數據唔合格）；50 EMA > 200 EMA；ATR× < 4；20 日平均成交額 ≥ US$20M；RS Thrust ≥ 50%；近 15 日波幅（15 日最高 − 最低）÷ 收市 ≤ 25%；離 52 週高位超過 3%（off high < −3%）；加埋基本條件（收市 > $2、市值 ≥ US$500M） |
+| 52W Low +30% | （2026-12-03 取代 100D HTF）收市 ≥ 52 週最低位 × 1.30（52 週 = 過去 252 個交易日嘅最低 Low，唔夠就用全部數據）；收市 > daily 200 EMA（少過 200 日數據唔合格）；50 EMA > 200 EMA；0 < ATR× < 4（即收市喺 50 EMA 之上）；20 日平均成交額 ≥ US$20M；RS Thrust ≥ 50%；近 15 日波幅（15 日最高 − 最低）÷ 收市 ≤ 25%；離 52 週高位超過 3%（off high < −3%）；加埋基本條件（收市 > $2、市值 ≥ US$500M） |
 | 52W High | 收市距離 52 週（252 日）最高位 3% 以內 |
 
 **綠色 ticker** = 呢隻股票所屬 sector ETF 嘅 1-Mth RS ≥ 90%（即係出現喺「Sector RS 90% above」嗰啲）。股票 → ETF 嘅對應喺 `config/sector_map.csv`：`sector` 行要 Yahoo sector 完全一樣，`industry` 行係 Yahoo industry 包含嗰段字就算。想改對應直接改呢個檔。

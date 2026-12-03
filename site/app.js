@@ -293,7 +293,7 @@
       : sc.days ? [`≥ ${sc.min_gain}% from ${sc.days}D low`, "> 50 EMA"] : ["within 3% of 52W high"];
     if (sc.above_ema200) parts.push("> 200 EMA");
     if (sc.ema50_above_200) parts.push("50 > 200 EMA");
-    if (sc.max_atr != null) parts.push(`ATR× < ${sc.max_atr}`);
+    if (sc.max_atr != null) parts.push(sc.min_atr != null ? `${sc.min_atr} < ATR× < ${sc.max_atr}` : `ATR× < ${sc.max_atr}`);
     if (sc.min_dollar_vol != null) parts.push(`$Vol ≥ ${dvolFmt(sc.min_dollar_vol)}`);
     if (sc.min_thrust != null) parts.push(`Thrust ≥ ${sc.min_thrust}%`);
     if (sc.max_range15 != null) parts.push(`15D range ≤ ${sc.max_range15}%`);

@@ -7,7 +7,7 @@ Scanners (all also require: close > $2, 20-day avg dollar volume > $10M, market 
   HTF 30D : close / min(Low, last 30 days)  - 1 >= 30%, close > daily 50 EMA,
             ATR x from 50 EMA < 4, 20-day avg dollar volume >= $20M, RS Thrust >= 50%
   HTF 60D : close / min(Low, last 60 days)  - 1 >= 75%, close > daily 50 EMA
-  52W Low +30%: close >= 52W low x 1.30, close > daily 200 EMA, 50 EMA > 200 EMA, ATR x < 4,
+  52W Low +30%: close >= 52W low x 1.30, close > daily 200 EMA, 50 EMA > 200 EMA, 0 < ATR x < 4,
             20-day avg dollar volume >= $20M, RS Thrust >= 50%, 15-day range <= 25%,
             more than 3% below the 52W high (basing above the 200 EMA, not yet broken out)
   52W High: close within 3% of the 52-week (252-day) high
@@ -66,6 +66,7 @@ class Scan:
     days: int | None = None
     min_gain: float | None = None  # %
     max_atr: float | None = None         # ATR x from the daily 50 EMA must be below this
+    min_atr: float | None = None         # ... and above this (0 = close above the 50 EMA)
     min_dollar_vol: float | None = None  # stricter than the base MIN_DOLLAR_VOL
     min_thrust: float | None = None      # RS Thrust % (6 days, vs RSP)
     gain_from: str | None = None         # "low52": gain is measured from the 52-week low
@@ -79,7 +80,7 @@ SCANS = [
     Scan("htf30", "30D HTF", 30, 30.0, max_atr=4.0, min_dollar_vol=20e6, min_thrust=50.0),
     Scan("htf60", "60D HTF", 60, 75.0),
     Scan("low52_30", "52W Low +30%", min_gain=30.0, gain_from="low52", above_ema200=True,
-         ema50_above_200=True, max_atr=4.0, min_dollar_vol=20e6, min_thrust=50.0,
+         ema50_above_200=True, max_atr=4.0, min_atr=0.0, min_dollar_vol=20e6, min_thrust=50.0,
          max_range15=25.0, max_off_high=-3.0),
     Scan("high52", "52W High"),
 ]
@@ -295,6 +296,8 @@ def passes(s: Scan, m: dict) -> bool:
     """Every condition must hold; a missing (None) metric fails it."""
     if s.max_atr is not None and (m.get("atr50") is None or m["atr50"] >= s.max_atr):
         return False
+    if s.min_atr is not None and (m.get("atr50") is None or m["atr50"] <= s.min_atr):
+        return False
     if s.min_dollar_vol is not None and m["dollar_vol"] < s.min_dollar_vol:
         return False
     if s.min_thrust is not None and (m.get("thrust") is None or m["thrust"] < s.min_thrust):
@@ -374,7 +377,7 @@ def run_scans(names: dict[str, str], data: dict[str, pd.DataFrame], as_of: str,
                 "new": sym in new})
         hits.sort(key=lambda h: -h["dollar_vol"])  # most liquid first
         out.append({"key": s.key, "title": s.title, "days": s.days, "min_gain": s.min_gain,
-                    "max_atr": s.max_atr, "min_dollar_vol": s.min_dollar_vol, "min_thrust": s.min_thrust,
+                    "max_atr": s.max_atr, "min_atr": s.min_atr, "min_dollar_vol": s.min_dollar_vol, "min_thrust": s.min_thrust,
                     "gain_from": s.gain_from, "above_ema200": s.above_ema200,
                     "ema50_above_200": s.ema50_above_200, "max_range15": s.max_range15,
                     "max_off_high": s.max_off_high,

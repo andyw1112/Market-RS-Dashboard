@@ -471,6 +471,8 @@ def test_low52_passes_with_all_conditions():
     {"above_ema200": False},     # 2. below the 200 EMA
     {"ema50_gt_200": False},     # 3. 50 EMA not above 200 EMA
     {"atr50": 4.0},              # 4. ATR x must be < 4
+    {"atr50": 0.0},              #    ... and > 0 (close above the 50 EMA)
+    {"atr50": -0.5},
     {"dollar_vol": 19e6},        # 5. < $20M
     {"thrust": 33.3},            # 6. RS Thrust < 50%
     {"range15": 25.1},           # 7. 15-day range > 25%
