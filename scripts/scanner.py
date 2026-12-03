@@ -7,7 +7,9 @@ Scanners (all also require: close > $2, 20-day avg dollar volume > $10M, market 
   HTF 30D : close / min(Low, last 30 days)  - 1 >= 30%, close > daily 50 EMA,
             ATR x from 50 EMA < 4, 20-day avg dollar volume >= $20M, RS Thrust >= 50%
   HTF 60D : close / min(Low, last 60 days)  - 1 >= 75%, close > daily 50 EMA
-  HTF 100D: close / min(Low, last 100 days) - 1 >= 75%, close > daily 50 EMA
+  52W Low +30%: close >= 52W low x 1.30, close > daily 200 EMA, 50 EMA > 200 EMA, ATR x < 4,
+            20-day avg dollar volume >= $20M, RS Thrust >= 50%, 15-day range <= 25%,
+            more than 3% below the 52W high (basing above the 200 EMA, not yet broken out)
   52W High: close within 3% of the 52-week (252-day) high
 """
 from __future__ import annotations
@@ -48,7 +50,7 @@ HIGH_52W_DAYS = 252
 NEW_LOOKBACK_DAYS = 5  # "NEW" = not in any scanner on the previous 5 trading days (about a week)
 
 CHUNK = 250
-PERIOD = "14mo"
+PERIOD = "2y"  # long enough for a settled daily 200 EMA
 
 EXCLUDE_NAME = re.compile(
     r"\b(warrants?|units?|rights?|preferred|preference|notes? due|debentures?|"
@@ -66,12 +68,19 @@ class Scan:
     max_atr: float | None = None         # ATR x from the daily 50 EMA must be below this
     min_dollar_vol: float | None = None  # stricter than the base MIN_DOLLAR_VOL
     min_thrust: float | None = None      # RS Thrust % (6 days, vs RSP)
+    gain_from: str | None = None         # "low52": gain is measured from the 52-week low
+    above_ema200: bool = False           # close > daily 200 EMA
+    ema50_above_200: bool = False        # daily 50 EMA > daily 200 EMA
+    max_range15: float | None = None     # (15-day high - 15-day low) / close, %
+    max_off_high: float | None = None    # % from the 52W high must be below this (e.g. -3)
 
 
 SCANS = [
     Scan("htf30", "30D HTF", 30, 30.0, max_atr=4.0, min_dollar_vol=20e6, min_thrust=50.0),
     Scan("htf60", "60D HTF", 60, 75.0),
-    Scan("htf100", "100D HTF", 100, 75.0),
+    Scan("low52_30", "52W Low +30%", min_gain=30.0, gain_from="low52", above_ema200=True,
+         ema50_above_200=True, max_atr=4.0, min_dollar_vol=20e6, min_thrust=50.0,
+         max_range15=25.0, max_off_high=-3.0),
     Scan("high52", "52W High"),
 ]
 
@@ -242,7 +251,10 @@ def evaluate(df: pd.DataFrame, bench: pd.Series | None = None) -> dict | None:
     if not dvol > MIN_DOLLAR_VOL:
         return None
     ema50 = float(c.ewm(span=50, adjust=False).mean().iloc[-1]) if len(c) >= 50 else None
+    ema200 = float(c.ewm(span=200, adjust=False).mean().iloc[-1]) if len(c) >= 200 else None
     high52 = float(df["High"].iloc[-HIGH_52W_DAYS:].max())
+    low52 = float(df["Low"].iloc[-HIGH_52W_DAYS:].min())  # all data if < 252 days
+    hi15, lo15 = float(df["High"].iloc[-15:].max()), float(df["Low"].iloc[-15:].min())
     a = atr(df).iloc[-1] if len(c) >= 50 else float("nan")
     atr50 = round((close - ema50) / float(a), 2) if ema50 is not None and a == a and a > 0 else None
     thrust, rs_1m = stock_rs(c, bench)
@@ -255,6 +267,12 @@ def evaluate(df: pd.DataFrame, bench: pd.Series | None = None) -> dict | None:
         "above_ema50": ema50 is not None and close > ema50,
         "atr50": atr50,  # (close - daily 50 EMA) / ATR(28), same as Index condition
         "off_high": round((close / high52 - 1) * 100, 2),
+        "ema200": round(ema200, 4) if ema200 is not None else None,
+        "above_ema200": (close > ema200) if ema200 is not None else None,
+        "ema50_gt_200": (ema50 > ema200) if ema50 is not None and ema200 is not None else None,
+        "low52": round(low52, 4),
+        "gain_52w_low": round((close / low52 - 1) * 100, 1) if low52 > 0 else None,
+        "range15": round((hi15 - lo15) / close * 100, 2) if len(df) >= 15 else None,
         "date": df.index[-1].date().isoformat(),
     }
     for s in SCANS:
@@ -267,13 +285,31 @@ def evaluate(df: pd.DataFrame, bench: pd.Series | None = None) -> dict | None:
     return m
 
 
+def gain_key(s: Scan) -> str | None:
+    if s.gain_from == "low52":
+        return "gain_52w_low"
+    return f"gain{s.days}" if s.days else None
+
+
 def passes(s: Scan, m: dict) -> bool:
+    """Every condition must hold; a missing (None) metric fails it."""
     if s.max_atr is not None and (m.get("atr50") is None or m["atr50"] >= s.max_atr):
         return False
     if s.min_dollar_vol is not None and m["dollar_vol"] < s.min_dollar_vol:
         return False
     if s.min_thrust is not None and (m.get("thrust") is None or m["thrust"] < s.min_thrust):
         return False
+    if s.above_ema200 and m.get("above_ema200") is not True:
+        return False
+    if s.ema50_above_200 and m.get("ema50_gt_200") is not True:
+        return False
+    if s.max_range15 is not None and (m.get("range15") is None or m["range15"] > s.max_range15):
+        return False
+    if s.max_off_high is not None and (m.get("off_high") is None or m["off_high"] >= s.max_off_high):
+        return False
+    if s.gain_from == "low52":
+        g = m.get("gain_52w_low")
+        return g is not None and g >= s.min_gain
     if s.days:
         g = m.get(f"gain{s.days}")
         return m["above_ema50"] and g is not None and g >= s.min_gain
@@ -332,13 +368,16 @@ def run_scans(names: dict[str, str], data: dict[str, pd.DataFrame], as_of: str,
             mt = meta.get(sym) or {}
             hits.append({"symbol": sym, "name": names.get(sym, ""), **{k: m[k] for k in (
                 "close", "pct_1d", "dollar_vol", "off_high", "atr50", "thrust", "rs_1m")},
-                "gain": m.get(f"gain{s.days}") if s.days else None,
+                "gain": m.get(gain_key(s)) if gain_key(s) else None,
                 "market_cap": mt.get("market_cap"), "sector": mt.get("sector"), "industry": mt.get("industry"),
                 "etfs": map_etfs(mt.get("sector"), mt.get("industry"), rules),
                 "new": sym in new})
         hits.sort(key=lambda h: -h["dollar_vol"])  # most liquid first
         out.append({"key": s.key, "title": s.title, "days": s.days, "min_gain": s.min_gain,
                     "max_atr": s.max_atr, "min_dollar_vol": s.min_dollar_vol, "min_thrust": s.min_thrust,
+                    "gain_from": s.gain_from, "above_ema200": s.above_ema200,
+                    "ema50_above_200": s.ema50_above_200, "max_range15": s.max_range15,
+                    "max_off_high": s.max_off_high,
                     "count": len(hits), "new": sum(h["new"] for h in hits), "items": hits})
     return {
         "as_of": as_of,

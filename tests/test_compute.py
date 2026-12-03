@@ -183,10 +183,10 @@ def test_htf30_gain_from_window_low():
 
 
 def test_htf_requires_above_ema50():
-    closes = [10.0] * 230 + [30.0] * 50 + [18.0] * 20  # low 10 in window, run to 30, fall to 18
+    closes = [20.0] * 240 + [10.0] * 5 + [30.0] * 35 + [18.0] * 20  # low 10 in window, run to 30, fall to 18
     m = evaluate(_stock(closes))
-    assert m["gain100"] == pytest.approx(80.0) and not m["above_ema50"]
-    assert not passes(_scan("htf100"), m)
+    assert m["gain60"] == pytest.approx(80.0) and not m["above_ema50"]
+    assert not passes(_scan("htf60"), m)
 
 
 def test_52w_high_within_3pct():
@@ -431,8 +431,8 @@ def test_htf30_each_condition_can_fail(over):
 
 
 def test_other_scanners_unchanged_by_htf30_rules():
-    m = _htf30_metrics(gain60=80.0, gain100=80.0, atr50=9.0, dollar_vol=11e6, thrust=0.0, off_high=-1.0)
-    assert passes(_scan("htf60"), m) and passes(_scan("htf100"), m) and passes(_scan("high52"), m)
+    m = _htf30_metrics(gain60=80.0, atr50=9.0, dollar_vol=11e6, thrust=0.0, off_high=-1.0)
+    assert passes(_scan("htf60"), m) and passes(_scan("high52"), m)
 
 
 def test_htf30_end_to_end_with_rsp():
@@ -448,3 +448,72 @@ def test_htf30_end_to_end_with_rsp():
     assert m["gain30"] >= 30 and m["thrust"] >= 50 and m["dollar_vol"] >= 20e6
     assert m["atr50"] is not None and m["atr50"] < 4, m["atr50"]
     assert passes(_scan("htf30"), m)
+
+
+# ---------------------------------------------------------------- 52W Low +30% (replaces 100D HTF)
+def test_scanner_keys():
+    assert [x.key for x in SCANS] == ["htf30", "htf60", "low52_30", "high52"]
+
+
+def _low52_metrics(**over):
+    m = {"gain_52w_low": 40.0, "above_ema200": True, "ema50_gt_200": True, "atr50": 1.5,
+         "dollar_vol": 30e6, "thrust": 66.7, "range15": 18.0, "off_high": -12.0, "above_ema50": True}
+    m.update(over)
+    return m
+
+
+def test_low52_passes_with_all_conditions():
+    assert passes(_scan("low52_30"), _low52_metrics())
+
+
+@pytest.mark.parametrize("over", [
+    {"gain_52w_low": 29.9},      # 1. < 30% above the 52W low
+    {"above_ema200": False},     # 2. below the 200 EMA
+    {"ema50_gt_200": False},     # 3. 50 EMA not above 200 EMA
+    {"atr50": 4.0},              # 4. ATR x must be < 4
+    {"dollar_vol": 19e6},        # 5. < $20M
+    {"thrust": 33.3},            # 6. RS Thrust < 50%
+    {"range15": 25.1},           # 7. 15-day range > 25%
+    {"off_high": -3.0},          # 8. within 3% of the 52W high -> 52W High scanner's job
+    {"off_high": -2.0},
+    {"above_ema200": None}, {"ema50_gt_200": None}, {"range15": None}, {"thrust": None},
+    {"atr50": None}, {"gain_52w_low": None},
+])
+def test_low52_each_condition_can_fail(over):
+    assert not passes(_scan("low52_30"), _low52_metrics(**over))
+
+
+def test_low52_base_filters_apply():
+    import numpy as np
+    idx = pd.bdate_range("2024-06-01", periods=400)
+    c = pd.Series(np.linspace(1.0, 1.9, 400), index=idx)   # close <= $2 -> filtered before any scan
+    df = pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c, "Volume": 50_000_000})
+    assert evaluate(df) is None
+
+
+def _basing_stock(days=300, vol=1_500_000):
+    """Fall from 40 to 20, rally to ~30, then base 27-30 for weeks: 50 EMA > 200 EMA, close > 200 EMA."""
+    import numpy as np
+    n1, n2 = 120, 120
+    path = list(np.linspace(40, 20, n1)) + list(np.linspace(20, 29, n2))
+    path += [28.0 + (1.0 if i % 3 == 0 else -0.5 if i % 3 == 1 else 0.3) for i in range(days - n1 - n2)]
+    idx = pd.bdate_range("2025-01-01", periods=days)
+    c = pd.Series(path, index=idx, dtype=float)
+    return pd.DataFrame({"Open": c, "High": c + 0.4, "Low": c - 0.4, "Close": c, "Volume": vol})
+
+
+def test_low52_end_to_end():
+    df = _basing_stock()
+    idx = df.index
+    bench = pd.Series(100.0, index=idx)
+    bench.iloc[-6:] = [101, 101, 101, 101, 101, 100]       # RS today beats most of the last 6 days
+    m = evaluate(df, bench)
+    assert m["ema50_gt_200"] and m["above_ema200"] and m["gain_52w_low"] >= 30, m
+    assert m["range15"] <= 25 and m["off_high"] < -3 and m["thrust"] >= 50 and m["atr50"] < 4, m
+    assert passes(_scan("low52_30"), m)
+
+
+def test_low52_needs_200_days():
+    df = _basing_stock().iloc[-199:]
+    m = evaluate(df, pd.Series(100.0, index=df.index))
+    assert m["ema200"] is None and not passes(_scan("low52_30"), m)

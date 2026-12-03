@@ -285,14 +285,18 @@
   }
 
   // ---------- Stocks scanner ----------
-  const SCAN_COLORS = { htf30: "#facc15", htf60: "#2dd4bf", htf100: "#3b82f6", high52: "#fb923c" };
+  const SCAN_COLORS = { htf30: "#facc15", htf60: "#2dd4bf", htf100: "#3b82f6", low52_30: "#a78bfa", high52: "#fb923c" };
   const dvolFmt = (v) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${Math.round(v / 1e6)}M`);
 
   function scanSubtitle(sc) {
-    const parts = sc.days ? [`≥ ${sc.min_gain}% from ${sc.days}D low`, "> 50 EMA"] : ["within 3% of 52W high"];
+    const parts = sc.gain_from === "low52" ? [`≥ ${sc.min_gain}% above 52W low`]
+      : sc.days ? [`≥ ${sc.min_gain}% from ${sc.days}D low`, "> 50 EMA"] : ["within 3% of 52W high"];
+    if (sc.above_ema200) parts.push("> 200 EMA");
+    if (sc.ema50_above_200) parts.push("50 > 200 EMA");
     if (sc.max_atr != null) parts.push(`ATR× < ${sc.max_atr}`);
     if (sc.min_dollar_vol != null) parts.push(`$Vol ≥ ${dvolFmt(sc.min_dollar_vol)}`);
     if (sc.min_thrust != null) parts.push(`Thrust ≥ ${sc.min_thrust}%`);
+    if (sc.max_range15 != null) parts.push(`15D range ≤ ${sc.max_range15}%`);
     return parts.join(" · ");
   }
 
@@ -313,7 +317,9 @@
         </div>
         <div class="scan-list">
           ${sc.items.slice().sort((a, b) => b.dollar_vol - a.dollar_vol).map((it) => {
-            const badge = sc.days ? `+${it.gain.toFixed(0)}%` : `${it.off_high.toFixed(1)}%`;
+            const hasGain = sc.days || sc.gain_from;
+            const badge = hasGain ? `+${it.gain.toFixed(0)}%` : `${it.off_high.toFixed(1)}%`;
+            const badgeTip = sc.gain_from === "low52" ? "Gain from 52W low" : sc.days ? `Gain from ${sc.days}D low` : "% off 52W high";
             const hot = (it.etfs || []).filter((e) => strong.has(e));
             const tip = [
               it.name, `$${it.close} · ${dvolFmt(it.dollar_vol)}/day${it.atr50 != null ? ` · ATR× ${it.atr50.toFixed(1)}` : ""}${it.market_cap ? ` · cap ${capFmt(it.market_cap)}` : ""}`,
@@ -328,7 +334,7 @@
               ${it.new ? `<span class="scan-new" title="上星期（之前 ${newDays} 個交易日）未喺任何 scanner 出現過">NEW</span>` : ""}
               ${hot.length ? `<span class="scan-etf">${escapeHtml(hot[0])}</span>` : ""}
               <span class="scan-chg ${signClass(it.pct_1d)}">${fmtPct(it.pct_1d, 1)}</span>
-              <span class="scan-badge" title="${sc.days ? `Gain from ${sc.days}D low` : "% off 52W high"}">${badge}</span>
+              <span class="scan-badge" title="${badgeTip}">${badge}</span>
               <span class="scan-dvol">${dvolFmt(it.dollar_vol)}</span>
               <span class="scan-marks">${WL_LISTS.map((l) =>
                 `<span class="wl-mark" role="button" data-list="${l.key}" style="--c:${l.color}">${l.title[0]}</span>`).join("")}</span>
