@@ -9,7 +9,7 @@ Scanners (all also require: close > $2, 20-day avg dollar volume > $10M, market 
   HTF 60D : close / min(Low, last 60 days)  - 1 >= 75%, close > daily 50 EMA
   52W Low +30%: close >= 52W low x 1.30, close > daily 200 EMA, 50 EMA > 200 EMA, 0 < ATR x < 4,
             20-day avg dollar volume >= $20M, RS Thrust >= 50%,
-            and within the last 60 days a rise of >= 30%
+            and within the last 60 days a rise of >= 40%
             from the 60-day low to the high after it (basing above the 200 EMA, not yet broken out)
   52W High: close within 3% of the 52-week (252-day) high
 """
@@ -83,7 +83,7 @@ SCANS = [
     Scan("htf60", "60D HTF", 60, 75.0),
     Scan("low52_30", "52W Low +30%", min_gain=30.0, gain_from="low52", above_ema200=True,
          ema50_above_200=True, max_atr=4.0, min_atr=0.0, min_dollar_vol=20e6, min_thrust=50.0,
-         min_swing60=30.0),
+         min_swing60=40.0),
     Scan("high52", "52W High"),
 ]
 

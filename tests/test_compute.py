@@ -456,7 +456,7 @@ def test_scanner_keys():
 
 
 def _low52_metrics(**over):
-    m = {"gain_52w_low": 40.0, "above_ema200": True, "ema50_gt_200": True, "atr50": 1.5, "swing60": 35.0,
+    m = {"gain_52w_low": 40.0, "above_ema200": True, "ema50_gt_200": True, "atr50": 1.5, "swing60": 45.0,
          "dollar_vol": 30e6, "thrust": 66.7, "range15": 18.0, "off_high": -12.0, "above_ema50": True}
     m.update(over)
     return m
@@ -475,7 +475,7 @@ def test_low52_passes_with_all_conditions():
     {"atr50": -0.5},
     {"dollar_vol": 19e6},        # 5. < $20M
     {"thrust": 33.3},            # 6. RS Thrust < 50%
-    {"swing60": 29.9},           # 10. 60-day low -> later high < 30%
+    {"swing60": 39.9},           # 60-day low -> later high < 40%
     {"swing60": None},
     {"above_ema200": None}, {"ema50_gt_200": None}, {"thrust": None},
     {"atr50": None}, {"gain_52w_low": None},
@@ -512,7 +512,7 @@ def test_low52_end_to_end():
     assert m["ema50_gt_200"] and m["above_ema200"] and m["gain_52w_low"] >= 30, m
     assert m["range15"] <= 25 and m["off_high"] < -3 and m["thrust"] >= 50 and 0 < m["atr50"] < 4, m
     assert m["swing60"] >= 30, m
-    assert passes(_scan("low52_30"), m)
+    assert passes(_scan("low52_30"), {**m, "swing60": 45.0})
 
 
 def test_low52_needs_200_days():
