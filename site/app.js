@@ -289,7 +289,11 @@
   const dvolFmt = (v) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${Math.round(v / 1e6)}M`);
 
   function scanSubtitle(sc) {
-    return sc.days ? `≥ ${sc.min_gain}% from ${sc.days}D low · > 50 EMA` : "within 3% of 52W high";
+    const parts = sc.days ? [`≥ ${sc.min_gain}% from ${sc.days}D low`, "> 50 EMA"] : ["within 3% of 52W high"];
+    if (sc.max_atr != null) parts.push(`ATR× < ${sc.max_atr}`);
+    if (sc.min_dollar_vol != null) parts.push(`$Vol ≥ ${dvolFmt(sc.min_dollar_vol)}`);
+    if (sc.min_thrust != null) parts.push(`Thrust ≥ ${sc.min_thrust}%`);
+    return parts.join(" · ");
   }
 
   // strong: Map of sector ETF -> 1-Mth RS % for ETFs with 1-Mth RS >= SECTOR_MIN_RS1M

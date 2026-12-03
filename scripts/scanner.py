@@ -4,7 +4,8 @@ Universe: Nasdaq Trader symbol directory (nasdaqlisted + otherlisted), excluding
 ETFs, test issues, warrants, units, rights, preferreds, notes.
 
 Scanners (all also require: close > $2, 20-day avg dollar volume > $10M, market cap >= $500M):
-  HTF 30D : close / min(Low, last 30 days)  - 1 >= 50%, close > daily 50 EMA
+  HTF 30D : close / min(Low, last 30 days)  - 1 >= 30%, close > daily 50 EMA,
+            ATR x from 50 EMA < 4, 20-day avg dollar volume >= $20M, RS Thrust >= 50%
   HTF 60D : close / min(Low, last 60 days)  - 1 >= 75%, close > daily 50 EMA
   HTF 100D: close / min(Low, last 100 days) - 1 >= 75%, close > daily 50 EMA
   52W High: close within 3% of the 52-week (252-day) high
@@ -62,10 +63,13 @@ class Scan:
     title: str
     days: int | None = None
     min_gain: float | None = None  # %
+    max_atr: float | None = None         # ATR x from the daily 50 EMA must be below this
+    min_dollar_vol: float | None = None  # stricter than the base MIN_DOLLAR_VOL
+    min_thrust: float | None = None      # RS Thrust % (6 days, vs RSP)
 
 
 SCANS = [
-    Scan("htf30", "30D HTF", 30, 50.0),
+    Scan("htf30", "30D HTF", 30, 30.0, max_atr=4.0, min_dollar_vol=20e6, min_thrust=50.0),
     Scan("htf60", "60D HTF", 60, 75.0),
     Scan("htf100", "100D HTF", 100, 75.0),
     Scan("high52", "52W High"),
@@ -264,23 +268,29 @@ def evaluate(df: pd.DataFrame, bench: pd.Series | None = None) -> dict | None:
 
 
 def passes(s: Scan, m: dict) -> bool:
+    if s.max_atr is not None and (m.get("atr50") is None or m["atr50"] >= s.max_atr):
+        return False
+    if s.min_dollar_vol is not None and m["dollar_vol"] < s.min_dollar_vol:
+        return False
+    if s.min_thrust is not None and (m.get("thrust") is None or m["thrust"] < s.min_thrust):
+        return False
     if s.days:
         g = m.get(f"gain{s.days}")
         return m["above_ema50"] and g is not None and g >= s.min_gain
     return m["off_high"] >= -NEAR_HIGH_PCT
 
 
-def seen_recently(df: pd.DataFrame, days: int = NEW_LOOKBACK_DAYS) -> bool:
+def seen_recently(df: pd.DataFrame, days: int = NEW_LOOKBACK_DAYS, bench: pd.Series | None = None) -> bool:
     """Did this stock pass any scanner on one of the previous `days` trading days (today excluded)?
 
     Rebuilt from price history, so it needs no stored scan history. Market cap isn't re-checked
-    (only today's value is known)."""
+    (only today's value is known). `bench` (RSP) is needed for scanners with an RS condition."""
     for k in range(1, days + 1):
         past = df.iloc[:-k]
         if len(past) < 30:
             break
         try:
-            m = evaluate(past)
+            m = evaluate(past, bench)
         except Exception:  # noqa: BLE001
             continue
         if m and any(passes(s, m) for s in SCANS):
@@ -308,7 +318,7 @@ def run_scans(names: dict[str, str], data: dict[str, pd.DataFrame], as_of: str,
         if n:
             log.info("scanner: market cap / sector for %d stocks taken from the cache", n)
     rules = load_sector_map()
-    new = {sym for sym in candidates if not seen_recently(data[sym])}
+    new = {sym for sym in candidates if not seen_recently(data[sym], bench=bench)}
     log.info("scanner: %d new (not in any scan over the previous %d days)", len(new), NEW_LOOKBACK_DAYS)
     small = sum(1 for s in candidates if not cap_ok(meta.get(s)))
     log.info("scanner: %d candidates, %d dropped by market cap < $%dM", len(candidates), small, MIN_MARKET_CAP / 1e6)
@@ -328,6 +338,7 @@ def run_scans(names: dict[str, str], data: dict[str, pd.DataFrame], as_of: str,
                 "new": sym in new})
         hits.sort(key=lambda h: -h["dollar_vol"])  # most liquid first
         out.append({"key": s.key, "title": s.title, "days": s.days, "min_gain": s.min_gain,
+                    "max_atr": s.max_atr, "min_dollar_vol": s.min_dollar_vol, "min_thrust": s.min_thrust,
                     "count": len(hits), "new": sum(h["new"] for h in hits), "items": hits})
     return {
         "as_of": as_of,

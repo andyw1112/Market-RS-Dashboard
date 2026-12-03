@@ -62,8 +62,8 @@ python -m http.server 8765        # 然後開 http://localhost:8765/site/
 
 | Scanner | 條件 |
 |---|---|
-| 30D HTF | 收市 ÷ 過去 30 個交易日最低位 − 1 ≥ 50%，收市 > daily 50 EMA |
-| 60D HTF | 同上，60 日、≥ 75% |
+| 30D HTF | 收市 ÷ 過去 30 個交易日最低位 − 1 ≥ 30%，收市 > daily 50 EMA，ATR×（離 50 EMA）< 4，20 日平均成交額 ≥ US$20M，RS Thrust ≥ 50% |
+| 60D HTF | 收市 ÷ 過去 60 個交易日最低位 − 1 ≥ 75%，收市 > daily 50 EMA |
 | 100D HTF | 同上，100 日、≥ 75% |
 | 52W High | 收市距離 52 週（252 日）最高位 3% 以內 |
 

@@ -179,7 +179,6 @@ def test_htf30_gain_from_window_low():
     m = evaluate(_stock(closes))
     assert m["gain30"] == pytest.approx(58.0, abs=0.1)
     assert m["above_ema50"]
-    assert passes(_scan("htf30"), m)
     assert not passes(_scan("htf60"), m)  # 58% < 75%
 
 
@@ -405,3 +404,47 @@ def test_fill_missing_days_skips_futures_and_weekends():
     now = datetime(2026, 11, 24, 9, 0, tzinfo=ET)
     assert len(fill_missing_days(daily, sunday, ET, now=now, symbol="GC=F")) == 1
     assert len(fill_missing_days(daily, sunday, ET, now=now, symbol="^DJI")) == 1
+
+
+# ---------------------------------------------------------------- 30D HTF (2026-12-03 rules)
+def _htf30_metrics(**over):
+    m = {"above_ema50": True, "gain30": 35.0, "atr50": 2.5, "dollar_vol": 25e6, "thrust": 66.7, "off_high": -10.0}
+    m.update(over)
+    return m
+
+
+def test_htf30_passes_with_all_conditions():
+    assert passes(_scan("htf30"), _htf30_metrics())
+
+
+@pytest.mark.parametrize("over", [
+    {"gain30": 29.9},          # < 30% from the 30D low
+    {"above_ema50": False},    # below the 50 EMA
+    {"atr50": 4.0},            # ATR x must be < 4
+    {"atr50": None},
+    {"dollar_vol": 19.9e6},    # < $20M average dollar volume
+    {"thrust": 33.3},          # RS Thrust < 50%
+    {"thrust": None},
+])
+def test_htf30_each_condition_can_fail(over):
+    assert not passes(_scan("htf30"), _htf30_metrics(**over))
+
+
+def test_other_scanners_unchanged_by_htf30_rules():
+    m = _htf30_metrics(gain60=80.0, gain100=80.0, atr50=9.0, dollar_vol=11e6, thrust=0.0, off_high=-1.0)
+    assert passes(_scan("htf60"), m) and passes(_scan("htf100"), m) and passes(_scan("high52"), m)
+
+
+def test_htf30_end_to_end_with_rsp():
+    """A tight +35% base over RSP, extended < 4 ATR, $25M/day, RS rising -> 30D HTF."""
+    idx = pd.bdate_range("2025-06-01", periods=300)
+    import numpy as np
+    base = [20.0] * 260 + list(np.linspace(20.0, 27.0, 40))
+    noise = [0.6 if i % 2 else -0.6 for i in range(300)]
+    close = pd.Series([b + n for b, n in zip(base, noise)], index=idx)
+    df = pd.DataFrame({"Open": close, "High": close + 0.8, "Low": close - 0.8, "Close": close, "Volume": 1_000_000})
+    bench = pd.Series(100.0, index=idx)
+    m = evaluate(df, bench)
+    assert m["gain30"] >= 30 and m["thrust"] >= 50 and m["dollar_vol"] >= 20e6
+    assert m["atr50"] is not None and m["atr50"] < 4, m["atr50"]
+    assert passes(_scan("htf30"), m)
