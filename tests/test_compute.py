@@ -475,8 +475,6 @@ def test_low52_passes_with_all_conditions():
     {"atr50": -0.5},
     {"dollar_vol": 19e6},        # 5. < $20M
     {"thrust": 33.3},            # 6. RS Thrust < 50%
-    {"off_high": -3.0},          # 8. within 3% of the 52W high -> 52W High scanner's job
-    {"off_high": -2.0},
     {"swing60": 29.9},           # 10. 60-day low -> later high < 30%
     {"swing60": None},
     {"above_ema200": None}, {"ema50_gt_200": None}, {"thrust": None},
@@ -540,3 +538,9 @@ def test_swing60_counts_only_rises_after_the_low():
 def test_low52_ignores_15_day_range():
     """15-day range condition removed 2026-12-03: a wide 15-day range no longer blocks."""
     assert passes(_scan("low52_30"), _low52_metrics(range15=40.0))
+
+
+def test_low52_allows_stocks_near_the_52w_high():
+    """off-high < -3% condition removed 2026-12-03: may overlap with the 52W High scanner."""
+    assert passes(_scan("low52_30"), _low52_metrics(off_high=-1.0))
+    assert passes(_scan("low52_30"), _low52_metrics(off_high=0.0))
