@@ -475,12 +475,11 @@ def test_low52_passes_with_all_conditions():
     {"atr50": -0.5},
     {"dollar_vol": 19e6},        # 5. < $20M
     {"thrust": 33.3},            # 6. RS Thrust < 50%
-    {"range15": 25.1},           # 7. 15-day range > 25%
     {"off_high": -3.0},          # 8. within 3% of the 52W high -> 52W High scanner's job
     {"off_high": -2.0},
     {"swing60": 29.9},           # 10. 60-day low -> later high < 30%
     {"swing60": None},
-    {"above_ema200": None}, {"ema50_gt_200": None}, {"range15": None}, {"thrust": None},
+    {"above_ema200": None}, {"ema50_gt_200": None}, {"thrust": None},
     {"atr50": None}, {"gain_52w_low": None},
 ])
 def test_low52_each_condition_can_fail(over):
@@ -536,3 +535,8 @@ def test_swing60_counts_only_rises_after_the_low():
     c = pd.Series(rising, index=idx)
     m = evaluate(pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c, "Volume": 1_000_000}))
     assert m["swing60"] == pytest.approx(40.0)
+
+
+def test_low52_ignores_15_day_range():
+    """15-day range condition removed 2026-12-03: a wide 15-day range no longer blocks."""
+    assert passes(_scan("low52_30"), _low52_metrics(range15=40.0))
