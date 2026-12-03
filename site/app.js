@@ -296,6 +296,7 @@
     if (sc.max_atr != null) parts.push(sc.min_atr != null ? `${sc.min_atr} < ATR× < ${sc.max_atr}` : `ATR× < ${sc.max_atr}`);
     if (sc.min_dollar_vol != null) parts.push(`$Vol ≥ ${dvolFmt(sc.min_dollar_vol)}`);
     if (sc.min_thrust != null) parts.push(`Thrust ≥ ${sc.min_thrust}%`);
+    if (sc.min_swing60 != null) parts.push(`60D low→high ≥ ${sc.min_swing60}%`);
     if (sc.max_range15 != null) parts.push(`15D range ≤ ${sc.max_range15}%`);
     return parts.join(" · ");
   }

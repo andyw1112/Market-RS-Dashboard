@@ -9,7 +9,8 @@ Scanners (all also require: close > $2, 20-day avg dollar volume > $10M, market 
   HTF 60D : close / min(Low, last 60 days)  - 1 >= 75%, close > daily 50 EMA
   52W Low +30%: close >= 52W low x 1.30, close > daily 200 EMA, 50 EMA > 200 EMA, 0 < ATR x < 4,
             20-day avg dollar volume >= $20M, RS Thrust >= 50%, 15-day range <= 25%,
-            more than 3% below the 52W high (basing above the 200 EMA, not yet broken out)
+            more than 3% below the 52W high, and within the last 60 days a rise of >= 30%
+            from the 60-day low to the high after it (basing above the 200 EMA, not yet broken out)
   52W High: close within 3% of the 52-week (252-day) high
 """
 from __future__ import annotations
@@ -74,6 +75,7 @@ class Scan:
     ema50_above_200: bool = False        # daily 50 EMA > daily 200 EMA
     max_range15: float | None = None     # (15-day high - 15-day low) / close, %
     max_off_high: float | None = None    # % from the 52W high must be below this (e.g. -3)
+    min_swing60: float | None = None     # last 60 days: highest High after the 60-day low vs that low, %
 
 
 SCANS = [
@@ -81,7 +83,7 @@ SCANS = [
     Scan("htf60", "60D HTF", 60, 75.0),
     Scan("low52_30", "52W Low +30%", min_gain=30.0, gain_from="low52", above_ema200=True,
          ema50_above_200=True, max_atr=4.0, min_atr=0.0, min_dollar_vol=20e6, min_thrust=50.0,
-         max_range15=25.0, max_off_high=-3.0),
+         max_range15=25.0, max_off_high=-3.0, min_swing60=30.0),
     Scan("high52", "52W High"),
 ]
 
@@ -256,6 +258,11 @@ def evaluate(df: pd.DataFrame, bench: pd.Series | None = None) -> dict | None:
     high52 = float(df["High"].iloc[-HIGH_52W_DAYS:].max())
     low52 = float(df["Low"].iloc[-HIGH_52W_DAYS:].min())  # all data if < 252 days
     hi15, lo15 = float(df["High"].iloc[-15:].max()), float(df["Low"].iloc[-15:].min())
+    # 60-day swing: from the 60-day low to the highest High reached after it (an up-move, not a fall)
+    w60 = df.iloc[-60:]
+    lo60_at = w60["Low"].idxmin()
+    lo60 = float(w60["Low"].min())
+    hi_after = float(w60.loc[lo60_at:, "High"].max())
     a = atr(df).iloc[-1] if len(c) >= 50 else float("nan")
     atr50 = round((close - ema50) / float(a), 2) if ema50 is not None and a == a and a > 0 else None
     thrust, rs_1m = stock_rs(c, bench)
@@ -274,6 +281,7 @@ def evaluate(df: pd.DataFrame, bench: pd.Series | None = None) -> dict | None:
         "low52": round(low52, 4),
         "gain_52w_low": round((close / low52 - 1) * 100, 1) if low52 > 0 else None,
         "range15": round((hi15 - lo15) / close * 100, 2) if len(df) >= 15 else None,
+        "swing60": round((hi_after / lo60 - 1) * 100, 1) if len(df) >= 60 and lo60 > 0 else None,
         "date": df.index[-1].date().isoformat(),
     }
     for s in SCANS:
@@ -309,6 +317,8 @@ def passes(s: Scan, m: dict) -> bool:
     if s.max_range15 is not None and (m.get("range15") is None or m["range15"] > s.max_range15):
         return False
     if s.max_off_high is not None and (m.get("off_high") is None or m["off_high"] >= s.max_off_high):
+        return False
+    if s.min_swing60 is not None and (m.get("swing60") is None or m["swing60"] < s.min_swing60):
         return False
     if s.gain_from == "low52":
         g = m.get("gain_52w_low")
@@ -380,7 +390,7 @@ def run_scans(names: dict[str, str], data: dict[str, pd.DataFrame], as_of: str,
                     "max_atr": s.max_atr, "min_atr": s.min_atr, "min_dollar_vol": s.min_dollar_vol, "min_thrust": s.min_thrust,
                     "gain_from": s.gain_from, "above_ema200": s.above_ema200,
                     "ema50_above_200": s.ema50_above_200, "max_range15": s.max_range15,
-                    "max_off_high": s.max_off_high,
+                    "max_off_high": s.max_off_high, "min_swing60": s.min_swing60,
                     "count": len(hits), "new": sum(h["new"] for h in hits), "items": hits})
     return {
         "as_of": as_of,

@@ -456,7 +456,7 @@ def test_scanner_keys():
 
 
 def _low52_metrics(**over):
-    m = {"gain_52w_low": 40.0, "above_ema200": True, "ema50_gt_200": True, "atr50": 1.5,
+    m = {"gain_52w_low": 40.0, "above_ema200": True, "ema50_gt_200": True, "atr50": 1.5, "swing60": 35.0,
          "dollar_vol": 30e6, "thrust": 66.7, "range15": 18.0, "off_high": -12.0, "above_ema50": True}
     m.update(over)
     return m
@@ -478,6 +478,8 @@ def test_low52_passes_with_all_conditions():
     {"range15": 25.1},           # 7. 15-day range > 25%
     {"off_high": -3.0},          # 8. within 3% of the 52W high -> 52W High scanner's job
     {"off_high": -2.0},
+    {"swing60": 29.9},           # 10. 60-day low -> later high < 30%
+    {"swing60": None},
     {"above_ema200": None}, {"ema50_gt_200": None}, {"range15": None}, {"thrust": None},
     {"atr50": None}, {"gain_52w_low": None},
 ])
@@ -493,13 +495,13 @@ def test_low52_base_filters_apply():
     assert evaluate(df) is None
 
 
-def _basing_stock(days=300, vol=1_500_000):
-    """Fall from 40 to 20, rally to ~30, then base 27-30 for weeks: 50 EMA > 200 EMA, close > 200 EMA."""
+def _basing_stock(base=15, vol=1_000_000):
+    """Uptrend 20 -> 40, pullback to 28, rally to 36 (+29% off the 60-day low... +34% to its high),
+    then a tight base: 50 EMA > 200 EMA, close > 200 EMA, > 30% above the 52W low, below the high."""
     import numpy as np
-    n1, n2 = 120, 120
-    path = list(np.linspace(40, 20, n1)) + list(np.linspace(20, 29, n2))
-    path += [28.0 + (1.0 if i % 3 == 0 else -0.5 if i % 3 == 1 else 0.3) for i in range(days - n1 - n2)]
-    idx = pd.bdate_range("2025-01-01", periods=days)
+    path = list(np.linspace(20, 40, 200)) + list(np.linspace(40, 28, 25)) + list(np.linspace(28, 36, 40))
+    path += [36.0 + (0.6 if i % 3 == 0 else -0.3 if i % 3 == 1 else 0.2) for i in range(base)]
+    idx = pd.bdate_range("2025-01-01", periods=len(path))
     c = pd.Series(path, index=idx, dtype=float)
     return pd.DataFrame({"Open": c, "High": c + 0.4, "Low": c - 0.4, "Close": c, "Volume": vol})
 
@@ -511,7 +513,8 @@ def test_low52_end_to_end():
     bench.iloc[-6:] = [101, 101, 101, 101, 101, 100]       # RS today beats most of the last 6 days
     m = evaluate(df, bench)
     assert m["ema50_gt_200"] and m["above_ema200"] and m["gain_52w_low"] >= 30, m
-    assert m["range15"] <= 25 and m["off_high"] < -3 and m["thrust"] >= 50 and m["atr50"] < 4, m
+    assert m["range15"] <= 25 and m["off_high"] < -3 and m["thrust"] >= 50 and 0 < m["atr50"] < 4, m
+    assert m["swing60"] >= 30, m
     assert passes(_scan("low52_30"), m)
 
 
@@ -519,3 +522,17 @@ def test_low52_needs_200_days():
     df = _basing_stock().iloc[-199:]
     m = evaluate(df, pd.Series(100.0, index=df.index))
     assert m["ema200"] is None and not passes(_scan("low52_30"), m)
+
+
+def test_swing60_counts_only_rises_after_the_low():
+    import numpy as np
+    idx = pd.bdate_range("2025-01-01", periods=300)
+    # 60 days ago a high of 40, then a fall to 30 and a drift to 33: a fall, not a 30% rise
+    falling = [40.0] * 240 + list(np.linspace(40, 30, 30)) + list(np.linspace(30, 33, 30))
+    c = pd.Series(falling, index=idx)
+    m = evaluate(pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c, "Volume": 1_000_000}))
+    assert m["swing60"] == pytest.approx(10.0)
+    rising = [30.0] * 240 + list(np.linspace(30, 20, 20)) + list(np.linspace(20, 28, 40))
+    c = pd.Series(rising, index=idx)
+    m = evaluate(pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c, "Volume": 1_000_000}))
+    assert m["swing60"] == pytest.approx(40.0)
