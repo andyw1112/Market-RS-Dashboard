@@ -1,7 +1,7 @@
 {
  "week_start": "2026-12-07",
  "week_end": "2026-12-11",
- "generated_at": "2026-12-08T01:14:41+00:00",
+ "generated_at": "2026-12-08T07:54:35+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -63,12 +63,22 @@
  ],
  "earnings": [
   {
+   "date": "2026-12-07",
+   "symbol": "TOL",
+   "name": "Toll Brothers, Inc.",
+   "time": "AMC",
+   "market_cap": 13328142023.76,
+   "eps_estimate": 4.85,
+   "eps_reported": 4.11,
+   "surprise_pct": -15.33
+  },
+  {
    "date": "2026-12-08",
    "symbol": "AZO",
    "name": "AutoZone, Inc.",
    "time": "BMO",
    "market_cap": 52098348420.49,
-   "eps_estimate": 35.3,
+   "eps_estimate": 35.14,
    "eps_reported": null,
    "surprise_pct": null
   },
