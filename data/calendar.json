@@ -1,7 +1,7 @@
 {
  "week_start": "2026-12-07",
  "week_end": "2026-12-11",
- "generated_at": "2026-12-08T07:54:35+00:00",
+ "generated_at": "2026-12-09T01:15:15+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -67,7 +67,7 @@
    "symbol": "TOL",
    "name": "Toll Brothers, Inc.",
    "time": "AMC",
-   "market_cap": 13328142023.76,
+   "market_cap": 12597416988.66,
    "eps_estimate": 4.85,
    "eps_reported": 4.11,
    "surprise_pct": -15.33
@@ -77,77 +77,47 @@
    "symbol": "AZO",
    "name": "AutoZone, Inc.",
    "time": "BMO",
-   "market_cap": 52098348420.49,
+   "market_cap": 48588009976.09,
    "eps_estimate": 35.14,
-   "eps_reported": null,
-   "surprise_pct": null
+   "eps_reported": 37.51,
+   "surprise_pct": 6.74
   },
   {
    "date": "2026-12-08",
    "symbol": "SUNB",
    "name": "Sunbelt Rentals Holdings, Inc.",
    "time": "BMO",
-   "market_cap": 33043441043.98,
+   "market_cap": 34342395017.17,
    "eps_estimate": 1.27,
-   "eps_reported": null,
-   "surprise_pct": null
+   "eps_reported": 1.42,
+   "surprise_pct": 12.21
   },
   {
    "date": "2026-12-08",
    "symbol": "SAIL",
    "name": "SailPoint, Inc.",
    "time": "BMO",
-   "market_cap": 13456387015.58,
+   "market_cap": 14952175973.17,
    "eps_estimate": 0.08,
-   "eps_reported": null,
-   "surprise_pct": null
-  },
-  {
-   "date": "2026-12-08",
-   "symbol": "GME",
-   "name": "GameStop Corp.",
-   "time": "BMO",
-   "market_cap": 12965675827.9,
-   "eps_estimate": 0.2,
-   "eps_reported": null,
-   "surprise_pct": null
-  },
-  {
-   "date": "2026-12-08",
-   "symbol": "SNPS",
-   "name": "Synopsys, Inc.",
-   "time": "AMC",
-   "market_cap": 76635493565.74,
-   "eps_estimate": 4.13,
-   "eps_reported": null,
-   "surprise_pct": null
-  },
-  {
-   "date": "2026-12-08",
-   "symbol": "CASY",
-   "name": "Casey's General Stores, Inc.",
-   "time": "AMC",
-   "market_cap": 26557727546.68,
-   "eps_estimate": 5.73,
-   "eps_reported": null,
-   "surprise_pct": null
+   "eps_reported": 0.08,
+   "surprise_pct": -0.42
   },
   {
    "date": "2026-12-08",
    "symbol": "LULU",
    "name": "lululemon athletica inc.",
    "time": "AMC",
-   "market_cap": 11222379712.85,
-   "eps_estimate": 2.21,
-   "eps_reported": null,
-   "surprise_pct": null
+   "market_cap": 11133194092.45,
+   "eps_estimate": 1.05,
+   "eps_reported": 1.74,
+   "surprise_pct": 66.43
   },
   {
    "date": "2026-12-09",
    "symbol": "AVGO",
    "name": "Broadcom Inc.",
    "time": "AMC",
-   "market_cap": 1480875462547.48,
+   "market_cap": 1489563503864.89,
    "eps_estimate": 3.83,
    "eps_reported": null,
    "surprise_pct": null
@@ -157,7 +127,7 @@
    "symbol": "ADBE",
    "name": "Adobe Inc.",
    "time": "AMC",
-   "market_cap": 83642973425.29,
+   "market_cap": 85849736712.65,
    "eps_estimate": 6.33,
    "eps_reported": null,
    "surprise_pct": null
@@ -167,7 +137,7 @@
    "symbol": "CIEN",
    "name": "Ciena Corporation",
    "time": "BMO",
-   "market_cap": 38343609152.02,
+   "market_cap": 37400578998.65,
    "eps_estimate": 2.08,
    "eps_reported": null,
    "surprise_pct": null
@@ -177,7 +147,7 @@
    "symbol": "COST",
    "name": "Costco Wholesale Corporation",
    "time": "AMC",
-   "market_cap": 485993242273.9,
+   "market_cap": 481176428413.99,
    "eps_estimate": 4.94,
    "eps_reported": null,
    "surprise_pct": null
