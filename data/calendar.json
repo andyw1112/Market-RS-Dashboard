@@ -1,196 +1,139 @@
 {
- "week_start": "2026-12-07",
- "week_end": "2026-12-11",
- "generated_at": "2026-12-11T16:25:03+00:00",
+ "week_start": "2026-12-14",
+ "week_end": "2026-12-18",
+ "generated_at": "2026-12-12T11:59:54+00:00",
  "earnings_min_cap": 10000000000.0,
- "economic": [
-  {
-   "datetime": "2026-12-09T14:00:00-05:00",
-   "title": "Federal Funds Rate",
-   "impact": "High",
-   "forecast": "4.25%",
-   "previous": "4.00%"
-  },
-  {
-   "datetime": "2026-12-09T14:00:00-05:00",
-   "title": "FOMC Economic Projections",
-   "impact": "High",
-   "forecast": null,
-   "previous": null
-  },
-  {
-   "datetime": "2026-12-09T14:00:00-05:00",
-   "title": "FOMC Statement",
-   "impact": "High",
-   "forecast": null,
-   "previous": null
-  },
-  {
-   "datetime": "2026-12-09T14:30:00-05:00",
-   "title": "FOMC Press Conference",
-   "impact": "High",
-   "forecast": null,
-   "previous": null
-  },
-  {
-   "datetime": "2026-12-10T08:30:00-05:00",
-   "title": "Core CPI m/m",
-   "impact": "High",
-   "forecast": "0.2%",
-   "previous": "0.3%"
-  },
-  {
-   "datetime": "2026-12-10T08:30:00-05:00",
-   "title": "Core CPI y/y",
-   "impact": "High",
-   "forecast": "2.9%",
-   "previous": "2.6%"
-  },
-  {
-   "datetime": "2026-12-10T08:30:00-05:00",
-   "title": "CPI m/m",
-   "impact": "High",
-   "forecast": "-0.1%",
-   "previous": "0.4%"
-  },
-  {
-   "datetime": "2026-12-10T08:30:00-05:00",
-   "title": "CPI y/y",
-   "impact": "High",
-   "forecast": "3.7%",
-   "previous": "3.7%"
-  }
- ],
+ "economic": [],
  "earnings": [
   {
-   "date": "2026-12-07",
-   "symbol": "TOL",
-   "name": "Toll Brothers, Inc.",
+   "date": "2026-12-14",
+   "symbol": "ORCL",
+   "name": "Oracle Corporation",
    "time": "AMC",
-   "market_cap": 12857358576.54,
-   "eps_estimate": 4.85,
-   "eps_reported": 4.11,
-   "surprise_pct": -15.33
+   "market_cap": 302978868861.73,
+   "eps_estimate": 1.89,
+   "eps_reported": null,
+   "surprise_pct": null
   },
   {
-   "date": "2026-12-08",
-   "symbol": "AZO",
-   "name": "AutoZone, Inc.",
+   "date": "2026-12-15",
+   "symbol": "HEI",
+   "name": "HEICO Corporation",
+   "time": "AMC",
+   "market_cap": 50863310316.9,
+   "eps_estimate": 1.64,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2026-12-15",
+   "symbol": "NDSN",
+   "name": "Nordson Corporation",
+   "time": "AMC",
+   "market_cap": 18163493324.4,
+   "eps_estimate": 3.46,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "JBL",
+   "name": "Jabil Inc.",
    "time": "BMO",
-   "market_cap": 50969360986.82,
-   "eps_estimate": 35.14,
-   "eps_reported": 37.51,
-   "surprise_pct": 6.74
+   "market_cap": 23994080689.04,
+   "eps_estimate": 4.05,
+   "eps_reported": null,
+   "surprise_pct": null
   },
   {
-   "date": "2026-12-08",
-   "symbol": "SUNB",
-   "name": "Sunbelt Rentals Holdings, Inc.",
+   "date": "2026-12-16",
+   "symbol": "LEN",
+   "name": "Lennar Corporation",
+   "time": "AMC",
+   "market_cap": 18059008013.71,
+   "eps_estimate": 1.44,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "ACN",
+   "name": "Accenture plc",
    "time": "BMO",
-   "market_cap": 32568115389.11,
-   "eps_estimate": 1.27,
-   "eps_reported": 1.42,
-   "surprise_pct": 12.21
+   "market_cap": 141144900575.06,
+   "eps_estimate": 3.94,
+   "eps_reported": null,
+   "surprise_pct": null
   },
   {
-   "date": "2026-12-08",
-   "symbol": "SAIL",
-   "name": "SailPoint, Inc.",
+   "date": "2026-12-17",
+   "symbol": "CTAS",
+   "name": "Cintas Corporation",
    "time": "BMO",
-   "market_cap": 14037848308.93,
-   "eps_estimate": 0.08,
-   "eps_reported": 0.08,
-   "surprise_pct": -0.42
+   "market_cap": 88583481043.24,
+   "eps_estimate": 1.36,
+   "eps_reported": null,
+   "surprise_pct": null
   },
   {
-   "date": "2026-12-08",
-   "symbol": "SNPS",
-   "name": "Synopsys, Inc.",
-   "time": "AMC",
-   "market_cap": 84187280819.7,
-   "eps_estimate": 4.13,
-   "eps_reported": 4.42,
-   "surprise_pct": 6.96
-  },
-  {
-   "date": "2026-12-08",
-   "symbol": "CASY",
-   "name": "Casey's General Stores, Inc.",
-   "time": "AMC",
-   "market_cap": 27176532836.05,
-   "eps_estimate": 5.73,
-   "eps_reported": 5.95,
-   "surprise_pct": 3.79
-  },
-  {
-   "date": "2026-12-08",
-   "symbol": "GME",
-   "name": "GameStop Corp.",
-   "time": "AMC",
-   "market_cap": 11526527776.17,
-   "eps_estimate": 0.33,
-   "eps_reported": 0.3,
-   "surprise_pct": -9.09
-  },
-  {
-   "date": "2026-12-08",
-   "symbol": "LULU",
-   "name": "lululemon athletica inc.",
-   "time": "AMC",
-   "market_cap": 10786361391.86,
-   "eps_estimate": 1.05,
-   "eps_reported": 1.74,
-   "surprise_pct": 66.43
-  },
-  {
-   "date": "2026-12-09",
-   "symbol": "CHWY",
-   "name": "Chewy, Inc.",
+   "date": "2026-12-17",
+   "symbol": "GIS",
+   "name": "General Mills, Inc.",
    "time": "BMO",
-   "market_cap": 10455140311.75,
-   "eps_estimate": 0.39,
-   "eps_reported": 0.39,
-   "surprise_pct": 1.27
+   "market_cap": 16864033011.28,
+   "eps_estimate": 0.93,
+   "eps_reported": null,
+   "surprise_pct": null
   },
   {
-   "date": "2026-12-09",
-   "symbol": "AVGO",
-   "name": "Broadcom Inc.",
-   "time": "AMC",
-   "market_cap": 1652010122343.66,
-   "eps_estimate": 3.83,
-   "eps_reported": 3.91,
-   "surprise_pct": 2.14
-  },
-  {
-   "date": "2026-12-09",
-   "symbol": "ADBE",
-   "name": "Adobe Inc.",
-   "time": "AMC",
-   "market_cap": 79517451049.8,
-   "eps_estimate": 6.33,
-   "eps_reported": 6.38,
-   "surprise_pct": 0.81
-  },
-  {
-   "date": "2026-12-10",
-   "symbol": "CIEN",
-   "name": "Ciena Corporation",
+   "date": "2026-12-17",
+   "symbol": "FDS",
+   "name": "FactSet Research Systems Inc.",
    "time": "BMO",
-   "market_cap": 34386440271.18,
-   "eps_estimate": 2.08,
-   "eps_reported": 1.89,
-   "surprise_pct": -8.99
+   "market_cap": 10863679588.84,
+   "eps_estimate": 5.01,
+   "eps_reported": null,
+   "surprise_pct": null
   },
   {
-   "date": "2026-12-10",
-   "symbol": "COST",
-   "name": "Costco Wholesale Corporation",
+   "date": "2026-12-17",
+   "symbol": "MU",
+   "name": "Micron Technology, Inc.",
    "time": "AMC",
-   "market_cap": 470445167754.15,
-   "eps_estimate": 4.94,
-   "eps_reported": 5.66,
-   "surprise_pct": 14.51
+   "market_cap": 858861541362.75,
+   "eps_estimate": 38.29,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "NKE",
+   "name": "NIKE, Inc.",
+   "time": "AMC",
+   "market_cap": 50738149372.0,
+   "eps_estimate": 0.37,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "CCL",
+   "name": "Carnival Corporation Ltd.",
+   "time": "BMO",
+   "market_cap": 39612213169.31,
+   "eps_estimate": 0.22,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "DRI",
+   "name": "Darden Restaurants, Inc.",
+   "time": "BMO",
+   "market_cap": 26240176302.91,
+   "eps_estimate": 2.25,
+   "eps_reported": null,
+   "surprise_pct": null
   }
  ]
 }
