@@ -1,7 +1,7 @@
 {
  "week_start": "2026-12-14",
  "week_end": "2026-12-18",
- "generated_at": "2026-12-15T01:14:29+00:00",
+ "generated_at": "2026-12-15T16:17:00+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -35,11 +35,21 @@
  ],
  "earnings": [
   {
+   "date": "2026-12-14",
+   "symbol": "ORCL",
+   "name": "Oracle Corporation",
+   "time": "AMC",
+   "market_cap": 336244808003.86,
+   "eps_estimate": 1.89,
+   "eps_reported": 2.04,
+   "surprise_pct": 7.96
+  },
+  {
    "date": "2026-12-15",
    "symbol": "HEI",
    "name": "HEICO Corporation",
    "time": "AMC",
-   "market_cap": 51010053886.13,
+   "market_cap": 50638998146.46,
    "eps_estimate": 1.64,
    "eps_reported": null,
    "surprise_pct": null
@@ -49,7 +59,7 @@
    "symbol": "NDSN",
    "name": "Nordson Corporation",
    "time": "AMC",
-   "market_cap": 18081587872.82,
+   "market_cap": 17966387360.98,
    "eps_estimate": 3.46,
    "eps_reported": null,
    "surprise_pct": null
@@ -59,7 +69,7 @@
    "symbol": "JBL",
    "name": "Jabil Inc.",
    "time": "BMO",
-   "market_cap": 23963770665.15,
+   "market_cap": 24491862933.15,
    "eps_estimate": 4.05,
    "eps_reported": null,
    "surprise_pct": null
@@ -69,7 +79,7 @@
    "symbol": "LEN",
    "name": "Lennar Corporation",
    "time": "AMC",
-   "market_cap": 17338168764.91,
+   "market_cap": 16971802179.04,
    "eps_estimate": 1.44,
    "eps_reported": null,
    "surprise_pct": null
@@ -79,7 +89,7 @@
    "symbol": "ACN",
    "name": "Accenture plc",
    "time": "BMO",
-   "market_cap": 138197126343.73,
+   "market_cap": 135148918809.38,
    "eps_estimate": 3.94,
    "eps_reported": null,
    "surprise_pct": null
@@ -89,7 +99,7 @@
    "symbol": "CTAS",
    "name": "Cintas Corporation",
    "time": "BMO",
-   "market_cap": 87578881542.66,
+   "market_cap": 86735096970.03,
    "eps_estimate": 1.36,
    "eps_reported": null,
    "surprise_pct": null
@@ -99,7 +109,7 @@
    "symbol": "GIS",
    "name": "General Mills, Inc.",
    "time": "BMO",
-   "market_cap": 16799870105.27,
+   "market_cap": 16700953269.19,
    "eps_estimate": 0.93,
    "eps_reported": null,
    "surprise_pct": null
@@ -109,8 +119,8 @@
    "symbol": "FDS",
    "name": "FactSet Research Systems Inc.",
    "time": "BMO",
-   "market_cap": 10575640373.24,
-   "eps_estimate": 5.01,
+   "market_cap": 10398127996.03,
+   "eps_estimate": 5.0,
    "eps_reported": null,
    "surprise_pct": null
   },
@@ -119,7 +129,7 @@
    "symbol": "MU",
    "name": "Micron Technology, Inc.",
    "time": "AMC",
-   "market_cap": 838446785720.05,
+   "market_cap": 873548979561.67,
    "eps_estimate": 38.44,
    "eps_reported": null,
    "surprise_pct": null
@@ -129,7 +139,7 @@
    "symbol": "NKE",
    "name": "NIKE, Inc.",
    "time": "AMC",
-   "market_cap": 51272861457.0,
+   "market_cap": 50245920981.46,
    "eps_estimate": 0.37,
    "eps_reported": null,
    "surprise_pct": null
@@ -139,7 +149,7 @@
    "symbol": "CCL",
    "name": "Carnival Corporation Ltd.",
    "time": "BMO",
-   "market_cap": 38213819968.77,
+   "market_cap": 38045743702.64,
    "eps_estimate": 0.22,
    "eps_reported": null,
    "surprise_pct": null
@@ -149,7 +159,7 @@
    "symbol": "DRI",
    "name": "Darden Restaurants, Inc.",
    "time": "BMO",
-   "market_cap": 26313720434.37,
+   "market_cap": 26137215554.73,
    "eps_estimate": 2.25,
    "eps_reported": null,
    "surprise_pct": null
