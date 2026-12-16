@@ -1,7 +1,7 @@
 {
  "week_start": "2026-12-14",
  "week_end": "2026-12-18",
- "generated_at": "2026-12-16T01:14:32+00:00",
+ "generated_at": "2026-12-16T09:59:19+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -45,6 +45,26 @@
    "surprise_pct": 7.96
   },
   {
+   "date": "2026-12-15",
+   "symbol": "HEI",
+   "name": "HEICO Corporation",
+   "time": "AMC",
+   "market_cap": 49963272287.5,
+   "eps_estimate": 1.64,
+   "eps_reported": 1.77,
+   "surprise_pct": 7.61
+  },
+  {
+   "date": "2026-12-15",
+   "symbol": "NDSN",
+   "name": "Nordson Corporation",
+   "time": "AMC",
+   "market_cap": 17779039823.27,
+   "eps_estimate": 3.46,
+   "eps_reported": 3.52,
+   "surprise_pct": 1.78
+  },
+  {
    "date": "2026-12-16",
    "symbol": "JBL",
    "name": "Jabil Inc.",
@@ -60,7 +80,7 @@
    "name": "Lennar Corporation",
    "time": "AMC",
    "market_cap": 17000350861.14,
-   "eps_estimate": 1.44,
+   "eps_estimate": 1.43,
    "eps_reported": null,
    "surprise_pct": null
   },
