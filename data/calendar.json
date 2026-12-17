@@ -1,7 +1,7 @@
 {
  "week_start": "2026-12-14",
  "week_end": "2026-12-18",
- "generated_at": "2026-12-17T02:52:45+00:00",
+ "generated_at": "2026-12-17T07:18:37+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -73,6 +73,16 @@
    "eps_estimate": 4.05,
    "eps_reported": 4.96,
    "surprise_pct": 22.35
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "LEN",
+   "name": "Lennar Corporation",
+   "time": "AMC",
+   "market_cap": 16636363785.87,
+   "eps_estimate": 1.43,
+   "eps_reported": 0.79,
+   "surprise_pct": -44.9
   },
   {
    "date": "2026-12-17",
