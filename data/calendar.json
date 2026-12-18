@@ -1,7 +1,7 @@
 {
  "week_start": "2026-12-14",
  "week_end": "2026-12-18",
- "generated_at": "2026-12-18T01:14:42+00:00",
+ "generated_at": "2026-12-18T01:49:12+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -133,6 +133,16 @@
    "eps_estimate": 38.44,
    "eps_reported": 39.93,
    "surprise_pct": 3.87
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "NKE",
+   "name": "NIKE, Inc.",
+   "time": "AMC",
+   "market_cap": 50515350781.25,
+   "eps_estimate": 0.37,
+   "eps_reported": 0.37,
+   "surprise_pct": -0.85
   },
   {
    "date": "2026-12-18",
