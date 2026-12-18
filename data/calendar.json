@@ -1,7 +1,7 @@
 {
  "week_start": "2026-12-14",
  "week_end": "2026-12-18",
- "generated_at": "2026-12-18T01:49:12+00:00",
+ "generated_at": "2026-12-18T06:35:34+00:00",
  "earnings_min_cap": 10000000000.0,
  "economic": [
   {
@@ -59,7 +59,7 @@
    "symbol": "NDSN",
    "name": "Nordson Corporation",
    "time": "AMC",
-   "market_cap": 17745818347.56,
+   "market_cap": 17751738572.88,
    "eps_estimate": 3.46,
    "eps_reported": 3.52,
    "surprise_pct": 1.78
@@ -129,7 +129,7 @@
    "symbol": "MU",
    "name": "Micron Technology, Inc.",
    "time": "AMC",
-   "market_cap": 976610976336.5,
+   "market_cap": 977779991928.92,
    "eps_estimate": 38.44,
    "eps_reported": 39.93,
    "surprise_pct": 3.87
