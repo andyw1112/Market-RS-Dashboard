@@ -1,168 +1,19 @@
 {
- "week_start": "2026-12-14",
- "week_end": "2026-12-18",
- "generated_at": "2026-12-19T01:43:34+00:00",
+ "week_start": "2026-12-21",
+ "week_end": "2026-12-25",
+ "generated_at": "2026-12-19T06:12:33+00:00",
  "earnings_min_cap": 10000000000.0,
- "economic": [
-  {
-   "datetime": "2026-12-15T08:30:00-05:00",
-   "title": "Core PPI m/m",
-   "impact": "High",
-   "forecast": "0.2%",
-   "previous": "0.3%"
-  },
-  {
-   "datetime": "2026-12-15T08:30:00-05:00",
-   "title": "PPI m/m",
-   "impact": "High",
-   "forecast": "-0.1%",
-   "previous": "0.3%"
-  },
-  {
-   "datetime": "2026-12-16T08:30:00-05:00",
-   "title": "Core Retail Sales m/m",
-   "impact": "High",
-   "forecast": "-0.1%",
-   "previous": "0.6%"
-  },
-  {
-   "datetime": "2026-12-16T08:30:00-05:00",
-   "title": "Retail Sales m/m",
-   "impact": "High",
-   "forecast": "0.0%",
-   "previous": "0.2%"
-  }
- ],
+ "economic": [],
  "earnings": [
   {
-   "date": "2026-12-14",
-   "symbol": "ORCL",
-   "name": "Oracle Corporation",
-   "time": "AMC",
-   "market_cap": 378177782745.75,
-   "eps_estimate": 1.89,
-   "eps_reported": 2.04,
-   "surprise_pct": 7.96
-  },
-  {
-   "date": "2026-12-15",
-   "symbol": "HEI",
-   "name": "HEICO Corporation",
-   "time": "AMC",
-   "market_cap": 48742568871.27,
-   "eps_estimate": 1.64,
-   "eps_reported": 1.77,
-   "surprise_pct": 7.61
-  },
-  {
-   "date": "2026-12-15",
-   "symbol": "NDSN",
-   "name": "Nordson Corporation",
-   "time": "AMC",
-   "market_cap": 17992573409.58,
-   "eps_estimate": 3.46,
-   "eps_reported": 3.52,
-   "surprise_pct": 1.78
-  },
-  {
-   "date": "2026-12-16",
-   "symbol": "JBL",
-   "name": "Jabil Inc.",
+   "date": "2026-12-22",
+   "symbol": "PAYX",
+   "name": "Paychex, Inc.",
    "time": "BMO",
-   "market_cap": 32122762767.73,
-   "eps_estimate": 4.05,
-   "eps_reported": 4.96,
-   "surprise_pct": 22.35
-  },
-  {
-   "date": "2026-12-16",
-   "symbol": "LEN",
-   "name": "Lennar Corporation",
-   "time": "AMC",
-   "market_cap": 15230372502.16,
-   "eps_estimate": 1.43,
-   "eps_reported": 0.79,
-   "surprise_pct": -44.9
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "ACN",
-   "name": "Accenture plc",
-   "time": "BMO",
-   "market_cap": 131021692505.31,
-   "eps_estimate": 3.93,
-   "eps_reported": 4.06,
-   "surprise_pct": 3.24
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "CTAS",
-   "name": "Cintas Corporation",
-   "time": "BMO",
-   "market_cap": 89170573041.96,
-   "eps_estimate": 1.36,
-   "eps_reported": 1.41,
-   "surprise_pct": 3.32
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "GIS",
-   "name": "General Mills, Inc.",
-   "time": "BMO",
-   "market_cap": 16006564163.21,
-   "eps_estimate": 0.94,
-   "eps_reported": 1.06,
-   "surprise_pct": 13.35
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "FDS",
-   "name": "FactSet Research Systems Inc.",
-   "time": "BMO",
-   "market_cap": 10699739909.11,
-   "eps_estimate": 5.0,
-   "eps_reported": 5.25,
-   "surprise_pct": 4.9
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "MU",
-   "name": "Micron Technology, Inc.",
-   "time": "AMC",
-   "market_cap": 915176976432.14,
-   "eps_estimate": 38.44,
-   "eps_reported": 39.93,
-   "surprise_pct": 3.87
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "NKE",
-   "name": "NIKE, Inc.",
-   "time": "AMC",
-   "market_cap": 47158555320.75,
-   "eps_estimate": 0.37,
-   "eps_reported": 0.37,
-   "surprise_pct": -0.85
-  },
-  {
-   "date": "2026-12-18",
-   "symbol": "CCL",
-   "name": "Carnival Corporation Ltd.",
-   "time": "BMO",
-   "market_cap": 42019066531.25,
-   "eps_estimate": 0.22,
-   "eps_reported": 0.24,
-   "surprise_pct": 8.03
-  },
-  {
-   "date": "2026-12-18",
-   "symbol": "DRI",
-   "name": "Darden Restaurants, Inc.",
-   "time": "BMO",
-   "market_cap": 27761952320.42,
-   "eps_estimate": 2.25,
-   "eps_reported": 2.21,
-   "surprise_pct": -1.97
+   "market_cap": 39090214871.04,
+   "eps_estimate": 1.28,
+   "eps_reported": null,
+   "surprise_pct": null
   }
  ]
 }
