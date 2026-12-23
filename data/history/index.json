@@ -190,5 +190,13 @@
   "thrust_ge_66": 102,
   "thrust_0": 30,
   "avg_thrust": 60.7
+ },
+ {
+  "date": "2026-12-22",
+  "count": 171,
+  "thrust_100": 31,
+  "thrust_ge_66": 83,
+  "thrust_0": 18,
+  "avg_thrust": 56.5
  }
 ]
