@@ -1,16 +1,39 @@
 {
- "week_start": "2026-12-28",
- "week_end": "2027-01-01",
- "generated_at": "2026-12-28T02:26:17+00:00",
+ "week_start": "2027-01-04",
+ "week_end": "2027-01-08",
+ "generated_at": "2027-01-02T07:45:12+00:00",
  "earnings_min_cap": 10000000000.0,
- "economic": [
+ "economic": [],
+ "earnings": [
   {
-   "datetime": "2026-12-30T14:00:00-05:00",
-   "title": "FOMC Meeting Minutes",
-   "impact": "High",
-   "forecast": null,
-   "previous": null
+   "date": "2027-01-05",
+   "symbol": "RPM",
+   "name": "RPM International Inc.",
+   "time": "BMO",
+   "market_cap": 12503403084.36,
+   "eps_estimate": 1.25,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2027-01-06",
+   "symbol": "STZ",
+   "name": "Constellation Brands, Inc.",
+   "time": "AMC",
+   "market_cap": 21545627638.76,
+   "eps_estimate": 2.72,
+   "eps_reported": null,
+   "surprise_pct": null
+  },
+  {
+   "date": "2027-01-07",
+   "symbol": "SNX",
+   "name": "TD SYNNEX Corporation",
+   "time": "BMO",
+   "market_cap": 19351631427.58,
+   "eps_estimate": 6.01,
+   "eps_reported": null,
+   "surprise_pct": null
   }
- ],
- "earnings": []
+ ]
 }
